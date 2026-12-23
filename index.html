@@ -4,17 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- TODO: Update page title and metadata -->
-  <title>Ego4Wrist — Project Page</title>
-  <meta name="description" content="Ego4Wrist project page. Replace with a short 1-2 sentence summary of the paper." />
+  <title>Ego4Wrist: What the Wrist Sees from Egocentric Videos</title>
+  <meta name="description" content="Ego4Wrist synthesizes wrist-view videos from head-mounted egocentric videos, providing wrist-view training data for robot manipulation policies." />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Ego4Wrist" />
-  <meta property="og:description" content="Ego4Wrist project page. Replace with a short 1-2 sentence summary of the paper." />
+  <meta property="og:title" content="Ego4Wrist: What the Wrist Sees from Egocentric Videos" />
+  <meta property="og:description" content="Ego4Wrist synthesizes wrist-view videos from head-mounted egocentric videos, providing wrist-view training data for robot manipulation policies." />
   <meta property="og:url" content="https://ego4wrist.github.io/" />
-  <!-- TODO: Add social preview image (1200x630) -->
-  <!-- <meta property="og:image" content="https://ego4wrist.github.io/assets/images/teaser.png" /> -->
+  <meta property="og:image" content="https://ego4wrist.github.io/assets/images/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
@@ -27,68 +25,63 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <!-- Sticky Top Navigation -->
-  <header class="site-nav" id="site-nav">
-    <div class="container nav-inner">
-      <a href="#top" class="nav-brand">Ego4Wrist</a>
-      <nav class="nav-links" aria-label="Section navigation">
-        <a href="#abstract">Abstract</a>
-        <a href="#method">Method</a>
-        <a href="#results">Results</a>
-        <a href="#quantitative">Experiments</a>
-        <a href="#bibtex">BibTeX</a>
-        <a href="https://github.com/Ego4Wrist" target="_blank" rel="noopener noreferrer" class="nav-github">
-          GitHub
-        </a>
-      </nav>
+  <!-- Full-screen title video. The title text is part of the video itself. -->
+  <header class="title-hero" id="top">
+    <nav class="hero-links" aria-label="Paper links">
+      <a href="https://arxiv.org/abs/2612.37306" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>arXiv</a>
+      <!-- When code is released: replace this span with <a href="https://github.com/Ego4Wrist/REPO">...Code</a> (also under the authors) -->
+      <span class="is-pending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>Code (coming soon)</span>
+      <a href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>BibTeX</a>
+    </nav>
+    <div class="hero-video">
+      <video id="title-video" autoplay muted loop playsinline preload="auto" data-still="assets/images/title_poster.jpg" aria-label="Ego4Wrist title video: a wrist view generated from a head-mounted egocentric video">
+        <source src="assets/videos/title.mp4" type="video/mp4" />
+      </video>
     </div>
+    <nav class="hero-tabs" aria-label="Section navigation">
+      <a href="#video">Summary Video</a>
+      <a href="#method">Method</a>
+      <a href="#results">Wrist-View Video Generation</a>
+      <a href="#policy">Robot Policy Learning</a>
+    </nav>
   </header>
 
-  <main id="top">
+  <main>
     <!-- Hero / Paper Header -->
     <section class="hero">
-      <div class="container container-narrow">
-        <!-- TODO: Replace with conference/venue badge (e.g., "CoRL 2026" or "Preprint") or remove -->
-        <div class="venue-badge">Project Page Template</div>
-
-        <!-- TODO: Replace with full paper title -->
+      <div class="container">
         <h1 class="paper-title">
-          <span class="title-highlight">Ego4Wrist</span>: Paper Title Placeholder for Your Project
+          <span class="c-ego">Ego</span>4<span class="c-wrist">Wrist</span>: What the Wrist Sees from Egocentric Videos
         </h1>
 
-        <!-- TODO: Replace with actual authors and links -->
+        <!-- To link an author page: <a href="https://...">Name</a> -->
         <div class="authors">
-          <span class="author-item"><a href="#">Author One</a><sup>1*</sup></span>
-          <span class="author-item"><a href="#">Author Two</a><sup>1*</sup></span>
-          <span class="author-item"><a href="#">Author Three</a><sup>2</sup></span>
-          <span class="author-item"><a href="#">Author Four</a><sup>1,2</sup></span>
+          <span class="author-item">Tomoya Kaichi<sup>1,2,3</sup></span>
+          <span class="author-item">Daichi Yashima<sup>1,3,4</sup></span>
+          <span class="author-item">Ryosuke Watanabe<sup>2</sup></span>
+          <span class="author-item">Koki Seno<sup>1</sup></span>
+          <span class="author-item">Komei Sugiura<sup>1,3</sup></span>
+          <span class="author-item">Jeffrey Ichnowski<sup>4</sup></span>
         </div>
 
-        <!-- TODO: Replace with affiliations -->
         <div class="affiliations">
-          <span><sup>1</sup>Institution One</span>
-          <span><sup>2</sup>Institution Two</span>
+          <span><sup>1</sup>Keio University</span>
+          <span><sup>2</sup>KDDI Corporation</span>
+          <span><sup>3</sup>Keio AI Research Center</span>
+          <span><sup>4</sup>Carnegie Mellon University</span>
         </div>
-        <p class="author-note"><sup>*</sup>Equal contribution</p>
 
-        <!-- TODO: Update hrefs once paper, arXiv, code, data, and video are ready -->
+        <p class="venue">Preprint</p>
+
         <div class="link-buttons">
-          <a href="#" class="btn btn-primary" aria-disabled="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            <span>Paper (Coming Soon)</span>
-          </a>
-          <a href="#" class="btn" aria-disabled="true">
+          <a href="https://arxiv.org/abs/2612.37306" class="btn" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             <span>arXiv</span>
           </a>
-          <a href="https://github.com/Ego4Wrist" target="_blank" rel="noopener noreferrer" class="btn">
+          <span class="btn is-pending">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            <span>Code</span>
-          </a>
-          <a href="#" class="btn" aria-disabled="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-            <span>Video</span>
-          </a>
+            <span>Code (coming soon)</span>
+          </span>
           <a href="#bibtex" class="btn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             <span>BibTeX</span>
@@ -97,246 +90,434 @@
       </div>
     </section>
 
-    <!-- Teaser Media -->
-    <section class="section section-teaser">
+    <!-- Summary video -->
+    <section class="section section-dark" id="video">
       <div class="container">
-        <div class="media-frame media-16x9">
-          <!--
-            TODO: Replace the placeholder block below with your teaser video or image:
-
-            <video autoplay muted loop playsinline controls poster="assets/images/teaser-poster.jpg">
-              <source src="assets/videos/teaser.mp4" type="video/mp4" />
-            </video>
-          -->
-          <div class="media-placeholder">
-            <div class="placeholder-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </div>
-            <p class="placeholder-title">Teaser Video / Hero Figure Placeholder</p>
-            <p class="placeholder-hint">Drop <code>assets/videos/teaser.mp4</code> or <code>assets/images/teaser.png</code> and swap inside <code>index.html</code></p>
-          </div>
-        </div>
-
-        <!-- TODO: Replace with a crisp 1-2 sentence TL;DR -->
-        <div class="tldr-box">
-          <strong>TL;DR:</strong> Replace this line with a concise one-sentence summary of <strong>Ego4Wrist</strong>, highlighting the key insight and main result.
-        </div>
+        <h2 class="section-title">Summary Video</h2>
+        <video class="summary-media" controls playsinline preload="metadata" poster="assets/images/summary_poster.jpg" aria-label="Ego4Wrist summary video">
+          <source src="assets/videos/summary.mp4" type="video/mp4" />
+        </video>
       </div>
     </section>
 
     <!-- Abstract -->
-    <section class="section section-alt" id="abstract">
+    <section class="section" id="abstract">
       <div class="container container-narrow">
         <h2 class="section-title">Abstract</h2>
         <div class="prose">
-          <!-- TODO: Replace with your paper abstract -->
           <p>
-            Replace this paragraph with the abstract of <strong>Ego4Wrist</strong>. Briefly introduce the motivation and challenges of leveraging egocentric visual observations for wrist-mounted manipulation policies, state your key technical idea clearly, and summarize your experimental findings in simulation and/or the real world.
-          </p>
-          <p>
-            Keep the abstract crisp and scannable so visitors immediately understand the problem setting, proposed approach, and why it matters.
+            Wrist-mounted observations provide detailed visual information about hand-object interactions and are widely used in robot manipulation policies. However, despite the growing availability of human egocentric videos for manipulation learning, most are captured from head-mounted cameras, leaving wrist-view videos comparatively scarce. To address this gap, we propose Ego4Wrist, a framework that leverages head-mounted egocentric recordings for human wrist-view video synthesis, enabling existing datasets to serve as an additional source of wrist-view training data for robot learning. Ego4Wrist adapts a pretrained video diffusion model by jointly conditioning generation on the input egocentric video, reconstructed scene geometry rendered from the target wrist viewpoint, and hand-object interaction cues. To handle the substantial viewpoint change, we introduce a geometry-aware 4D rotary position embedding that incorporates spatial correspondences between the egocentric and wrist views. Experiments demonstrate that Ego4Wrist generates high-fidelity wrist-view videos that preserve fine-grained hand-object interactions. Furthermore, we find that augmenting robot policy training with the generated videos improves action prediction accuracy and downstream task success, highlighting the potential of leveraging large-scale egocentric video datasets for wrist-view supervision.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Method Overview -->
+    <!-- Method -->
     <section class="section" id="method">
       <div class="container">
-        <h2 class="section-title">Method Overview</h2>
-        <p class="section-subtitle">
-          Briefly describe the overall pipeline of Ego4Wrist and how each module fits together.
-        </p>
+        <h2 class="section-title">Method</h2>
+        <figure class="figure">
+          <img src="assets/images/method.webp" width="2080" height="820" loading="lazy" alt="Ego4Wrist pipeline: scene reconstruction, wrist-view geometry renders, video VAE encoders, hand-centered DINOv3 features, and a DiT with LoRA that generates the wrist-view video." />
+          <figcaption class="figure-caption">
+            We reconstruct a time-varying 3D scene from the head-view video and render it from the target wrist viewpoint. The rendered video and the source video jointly condition a pretrained video DiT to synthesize the wrist-view video.
+          </figcaption>
+        </figure>
 
-        <div class="media-frame media-16x9">
-          <!--
-            TODO: Replace with your architecture / pipeline figure:
-            <img src="assets/images/method.png" alt="Ego4Wrist method overview" />
-          -->
-          <div class="media-placeholder">
-            <div class="placeholder-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            </div>
-            <p class="placeholder-title">Method / Pipeline Diagram Placeholder</p>
-            <p class="placeholder-hint">Recommended: high-res PNG or SVG at <code>assets/images/method.png</code></p>
+        <h3 class="subhead">Static and Dynamic Scene Reconstruction</h3>
+        <p class="body-text">A static point cloud built from the whole recording fills regions missing from the current head view. Per-frame geometry, aligned to the same metric world frame, captures scene motion. We render both from the target wrist viewpoint.</p>
+        <div class="recon-wrap">
+        <div class="recon">
+          <svg class="recon-lines" viewBox="32 -8 989 492" aria-hidden="true">
+            <defs>
+              <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b" /></marker>
+              <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e07009" /></marker>
+            </defs>
+            <g fill="none" stroke="#64748b" stroke-width="2">
+              <path d="M202 225L263 111" marker-end="url(#arrow-gray)" />
+              <path d="M202 243L263 371" marker-end="url(#arrow-gray)" />
+              <path d="M546 110L589 218" />
+              <path d="M546 371L589 250" />
+            </g>
+            <circle cx="597" cy="234" r="18" fill="#ffffff" stroke="#e07009" stroke-width="2.5" />
+            <text x="597" y="240" text-anchor="middle" font-size="19" fill="#0f172a">&cup;</text>
+            <path d="M618 234L644 234" fill="none" stroke="#e07009" stroke-width="2.5" marker-end="url(#arrow-orange)" />
+          </svg>
+          <div class="recon-node recon-ego">
+            <p class="recon-title">Ego video</p>
+            <video class="recon-media" muted playsinline preload="none" poster="assets/images/recon_ego.webp" aria-label="Egocentric video of a kitchen"><source src="assets/videos/recon/ego.mp4" type="video/mp4" /></video>
+            <p class="recon-caption">Entire take</p>
+          </div>
+          <span class="recon-op" aria-hidden="true">&darr;</span>
+          <div class="recon-node recon-static">
+            <p class="recon-title">Static scene <i>S</i></p>
+            <video class="recon-media" muted playsinline preload="none" poster="assets/images/recon_static.webp" aria-label="Static point cloud of the whole room, shown with the camera poses it was reconstructed from"><source src="assets/videos/recon/static.mp4" type="video/mp4" /></video>
+            <p class="recon-caption">Reconstructed from the entire take<br />Dynamic parts removed</p>
+          </div>
+          <span class="recon-op" aria-hidden="true">&cup;</span>
+          <div class="recon-node recon-dynamic">
+            <p class="recon-title">Per-frame reconstruction <i>D<sub>i</sub></i></p>
+            <video class="recon-media" muted playsinline preload="none" poster="assets/images/recon_dynamic.webp" aria-label="Point cloud reconstructed from the current frame"><source src="assets/videos/recon/dynamic.mp4" type="video/mp4" /></video>
+            <p class="recon-caption">Updated at every frame <i>i</i></p>
+          </div>
+          <span class="recon-op" aria-hidden="true">=</span>
+          <div class="recon-node recon-4d">
+            <p class="recon-title">4D reconstruction<span class="recon-formula"><i>P<sub>i</sub></i> = <i>S</i> &cup; <i>D<sub>i</sub></i></span></p>
+            <video class="recon-media" muted playsinline preload="none" poster="assets/images/recon_4d.webp" aria-label="Combined point cloud of the whole room with a camera frustum drawn in it"><source src="assets/videos/recon/4d.mp4" type="video/mp4" /></video>
+            <p class="recon-caption">Time-varying point cloud<br />Also covers regions unseen in the current ego frame</p>
           </div>
         </div>
-        <p class="figure-caption">
-          <strong>Figure 1:</strong> Overview of the Ego4Wrist framework. Replace this caption with a short walkthrough of inputs, training objective, and deployment.
-        </p>
-
-        <!-- Key Highlights Grid -->
-        <div class="highlights-grid">
-          <article class="card">
-            <span class="card-index">01</span>
-            <h3>Key Component One</h3>
-            <p>Summarize the first core technical contribution (e.g., egocentric-to-wrist viewpoint or representation alignment).</p>
-          </article>
-          <article class="card">
-            <span class="card-index">02</span>
-            <h3>Key Component Two</h3>
-            <p>Summarize the second contribution (e.g., training architecture, data scaling, or policy formulation).</p>
-          </article>
-          <article class="card">
-            <span class="card-index">03</span>
-            <h3>Key Component Three</h3>
-            <p>Summarize the third contribution (e.g., zero-shot generalization, sample efficiency, or real-robot performance).</p>
-          </article>
         </div>
+
+        <h3 class="subhead">Geometry-Aware 4D RoPE</h3>
+        <p class="body-text">Tokens from both views share one time axis and one 3D world coordinate system. Each token is placed at the space-time point its patch observes, <span class="inline-eq"><b>p</b><sub>i</sub> = (t<sub>i</sub>, <b>c</b><sub>i</sub> + &lambda;<sub>i</sub> <b>d</b><sub>i</sub>)</span>, given camera center <b>c</b><sub>i</sub>, ray direction <b>d</b><sub>i</sub>, and distance &lambda;<sub>i</sub>.</p>
+        <div class="rope">
+          <div class="rope-main">
+            <h4>Each token is positioned at the 3D point it observes</h4>
+            <svg class="rope-geometry" viewBox="100 142 388 166" role="img" aria-label="An egocentric camera and a wrist camera observe the same 3D point on a box. Patch i in the egocentric view and patch j in the wrist view carry the same dial, meaning the same position embedding.">
+              <path d="M305.33 304.02L431.42 304.02L483 275.14L356.91 275.14Z" fill="#d9dde3" stroke="#9aa3af" stroke-width="0.75" />
+              <path d="M351.76 292.79L409.07 292.79L409.07 258.4L351.76 258.4Z" fill="#ddd5c6" stroke="#6e6658" stroke-width="0.75" />
+              <path d="M409.07 292.79L431.99 279.95L431.99 245.57L409.07 258.4Z" fill="#c9c0af" stroke="#6e6658" stroke-width="0.75" />
+              <path d="M351.76 258.4L409.07 258.4L431.99 245.57L374.68 245.57Z" fill="#ece6da" stroke="#6e6658" stroke-width="0.75" />
+              <path d="M133.4 182.07L389.01 252.95" fill="none" stroke="#2566c3" stroke-width="1.25" stroke-dasharray="5 4" />
+              <path d="M192.17 157.32L220.11 169L193.39 233.23L165.45 221.55Z" fill="#ffffff" stroke="#2566c3" stroke-width="1.0" />
+              <path d="M199.15 160.24L172.43 224.47" fill="none" stroke="#c4c8cf" stroke-width="0.5" />
+              <path d="M172.13 205.5L200.07 217.17" fill="none" stroke="#c4c8cf" stroke-width="0.5" />
+              <path d="M206.14 163.16L179.42 227.39" fill="none" stroke="#c4c8cf" stroke-width="0.5" />
+              <path d="M178.81 189.44L206.75 201.12" fill="none" stroke="#c4c8cf" stroke-width="0.5" />
+              <path d="M213.13 166.08L186.41 230.31" fill="none" stroke="#c4c8cf" stroke-width="0.5" />
+              <path d="M185.49 173.38L213.43 185.06" fill="none" stroke="#c4c8cf" stroke-width="0.5" />
+              <path d="M185.79 192.36L192.78 195.28L186.1 211.33L179.11 208.42Z" fill="#a9c4eb" stroke="#2566c3" stroke-width="1.75" />
+              <path d="M133.4 182.07L192.17 157.32" fill="none" stroke="#2566c3" stroke-width="0.75" />
+              <path d="M133.4 182.07L220.11 169" fill="none" stroke="#2566c3" stroke-width="0.75" />
+              <path d="M133.4 182.07L193.39 233.23" fill="none" stroke="#2566c3" stroke-width="0.75" />
+              <path d="M133.4 182.07L165.45 221.55" fill="none" stroke="#2566c3" stroke-width="0.75" />
+              <circle cx="133.40" cy="182.06" r="3.55" fill="#2566c3" />
+              <path d="M242.87 270.78L389.01 252.95" fill="none" stroke="#e07009" stroke-width="1.25" stroke-dasharray="5 4" />
+              <path d="M274.35 238.68L306.63 245.42L298.14 297.28L265.86 290.54Z" fill="#ffffff" stroke="#e07009" stroke-width="1.0" />
+              <path d="M282.42 240.37L273.93 292.22" fill="none" stroke="#c4c8cf" stroke-width="0.5" />
+              <path d="M267.99 277.57L300.26 284.32" fill="none" stroke="#c4c8cf" stroke-width="0.5" />
+              <path d="M290.49 242.05L282 293.91" fill="none" stroke="#c4c8cf" stroke-width="0.5" />
+              <path d="M270.11 264.61L302.39 271.35" fill="none" stroke="#c4c8cf" stroke-width="0.5" />
+              <path d="M298.56 243.74L290.07 295.59" fill="none" stroke="#c4c8cf" stroke-width="0.5" />
+              <path d="M272.23 251.65L304.51 258.39" fill="none" stroke="#c4c8cf" stroke-width="0.5" />
+              <path d="M280.3 253.33L288.37 255.02L286.25 267.98L278.18 266.3Z" fill="#f6be8f" stroke="#e07009" stroke-width="1.75" />
+              <path d="M242.86 270.78L274.35 238.68" fill="none" stroke="#e07009" stroke-width="0.75" />
+              <path d="M242.86 270.78L306.63 245.42" fill="none" stroke="#e07009" stroke-width="0.75" />
+              <path d="M242.86 270.78L298.14 297.28" fill="none" stroke="#e07009" stroke-width="0.75" />
+              <path d="M242.86 270.78L265.86 290.54" fill="none" stroke="#e07009" stroke-width="0.75" />
+              <circle cx="242.87" cy="270.78" r="3.55" fill="#e07009" />
+              <circle cx="185.95" cy="201.85" r="7.60" fill="#ffffff" stroke="#c81e1e" stroke-width="1.25" />
+              <path d="M185.95 201.85L190.72 197.84" fill="none" stroke="#c81e1e" stroke-width="1.75" />
+              <circle cx="283.27" cy="260.66" r="7.60" fill="#ffffff" stroke="#c81e1e" stroke-width="1.25" />
+              <path d="M283.27 260.66L288.05 256.65" fill="none" stroke="#c81e1e" stroke-width="1.75" />
+              <circle cx="389.16" cy="253.69" r="7.09" fill="#5b6675" />
+              <text x="103" y="164" text-anchor="start" font-size="16" class="svg-ego">Ego cam</text>
+              <text x="163" y="299" text-anchor="start" font-size="16" class="svg-wrist">Wrist cam</text>
+              <text x="235" y="206" text-anchor="middle" font-size="16" class="svg-ego"><tspan font-style="italic">i</tspan></text>
+              <text x="319" y="286" text-anchor="middle" font-size="16" class="svg-wrist"><tspan font-style="italic">j</tspan></text>
+            </svg>
+            <div class="rope-tokens">
+              <div class="rope-note">
+                <p class="rope-note-title">4D World RoPE</p>
+                <p>Rotates query and key of every token in each layer</p>
+                <p>Same 3D point &rarr; same rotation</p>
+              </div>
+              <svg viewBox="264 338 290 174" role="img" aria-label="Egocentric and wrist tokens, each with a rotation dial, enter the DiT together. Tokens i and j have the same rotation.">
+                <defs><marker id="arrow-token" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b" /></marker></defs>
+                <rect x="338.2" y="359.5" width="24" height="24" fill="#acc5e7" />
+                <circle cx="350.20" cy="371.50" r="7.50" fill="#ffffff" stroke="#2a2e35" stroke-width="1.0" />
+                <path d="M350.2 371.5L346.31 367.61" fill="none" stroke="#2a2e35" stroke-width="1.25" />
+                <rect x="367.2" y="359.5" width="24" height="24" fill="#acc5e7" stroke="#2566c3" stroke-width="2.25" />
+                <circle cx="379.20" cy="371.50" r="7.50" fill="#ffffff" stroke="#d32f2f" stroke-width="1.5" />
+                <path d="M379.2 371.5L383.09 367.61" fill="none" stroke="#d32f2f" stroke-width="1.25" />
+                <rect x="338.2" y="388.5" width="24" height="24" fill="#acc5e7" />
+                <circle cx="350.20" cy="400.50" r="7.50" fill="#ffffff" stroke="#2a2e35" stroke-width="1.0" />
+                <path d="M350.2 400.5L346.31 404.39" fill="none" stroke="#2a2e35" stroke-width="1.25" />
+                <rect x="367.2" y="388.5" width="24" height="24" fill="#acc5e7" />
+                <circle cx="379.20" cy="400.50" r="7.50" fill="#ffffff" stroke="#2a2e35" stroke-width="1.0" />
+                <path d="M379.2 400.5L383.09 404.39" fill="none" stroke="#2a2e35" stroke-width="1.25" />
+                <rect x="338.2" y="433.5" width="24" height="24" fill="#f6b98a" stroke="#e07009" stroke-width="2.25" />
+                <circle cx="350.20" cy="445.50" r="7.50" fill="#ffffff" stroke="#d32f2f" stroke-width="1.5" />
+                <path d="M350.2 445.5L354.09 441.61" fill="none" stroke="#d32f2f" stroke-width="1.25" />
+                <rect x="367.2" y="433.5" width="24" height="24" fill="#f6b98a" />
+                <circle cx="379.20" cy="445.50" r="7.50" fill="#ffffff" stroke="#2a2e35" stroke-width="1.0" />
+                <path d="M379.2 445.5L383.09 449.39" fill="none" stroke="#2a2e35" stroke-width="1.25" />
+                <rect x="338.2" y="462.5" width="24" height="24" fill="#f6b98a" />
+                <circle cx="350.20" cy="474.50" r="7.50" fill="#ffffff" stroke="#2a2e35" stroke-width="1.0" />
+                <path d="M350.2 474.5L346.31 470.61" fill="none" stroke="#2a2e35" stroke-width="1.25" />
+                <rect x="367.2" y="462.5" width="24" height="24" fill="#f6b98a" />
+                <circle cx="379.20" cy="474.50" r="7.50" fill="#ffffff" stroke="#2a2e35" stroke-width="1.0" />
+                <path d="M379.2 474.5L375.31 478.39" fill="none" stroke="#2a2e35" stroke-width="1.25" />
+                <path d="M395.2 386.0L428.2 386.0" fill="none" stroke="#64748b" stroke-width="1.5" />
+                <path d="M395.2 460.0L428.2 460.0" fill="none" stroke="#64748b" stroke-width="1.5" />
+                <path d="M428.2 386.0L428.2 460.0" fill="none" stroke="#64748b" stroke-width="1.5" />
+                <path d="M428.2 423.0L454.2 423.0" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-token)" />
+                <rect x="458.2" y="355.5" width="14" height="131" rx="2" fill="#c2c3c5" />
+                <rect x="478.2" y="355.5" width="14" height="131" rx="2" fill="#c2c3c5" />
+                <rect x="498.2" y="355.5" width="14" height="131" rx="2" fill="#c2c3c5" />
+                <rect x="536.2" y="355.5" width="14" height="131" rx="2" fill="#c2c3c5" />
+                <text x="268" y="380" text-anchor="start" font-size="14" class="svg-ego">Ego</text>
+                <text x="268" y="397" text-anchor="start" font-size="14" class="svg-ego">tokens</text>
+                <text x="268" y="454" text-anchor="start" font-size="14" class="svg-wrist">Wrist</text>
+                <text x="268" y="471" text-anchor="start" font-size="14" class="svg-wrist">tokens</text>
+                <text x="379.2" y="354" text-anchor="middle" font-size="14" class="svg-ego"><tspan font-style="italic">i</tspan></text>
+                <text x="350.2" y="428" text-anchor="middle" font-size="14" class="svg-wrist"><tspan font-style="italic">j</tspan></text>
+                <text x="524.2" y="425" text-anchor="middle" font-size="16" class="svg-ink">&middot;&middot;&middot;</text>
+                <text x="504.2" y="505" text-anchor="middle" font-size="14" class="svg-ink">DiT</text>
+              </svg>
+            </div>
+          </div>
+          <div class="rope-side">
+            <h4>Cross-view correspondence</h4>
+            <div class="rope-pair">
+              <p>Query patch (Ego)</p>
+              <p>Inner product (Wrist)</p>
+              <img src="assets/images/rope_query.webp" width="460" height="458" loading="lazy" alt="Egocentric frame with a green box around the query patch on a cabinet door" />
+              <img src="assets/images/rope_product.webp" width="346" height="308" loading="lazy" alt="Wrist frame with a heatmap that peaks on the patch showing the same cabinet door point" />
+              <div class="rope-scale">
+                <img src="assets/images/rope_colorbar.png" width="140" height="10" alt="" />
+                <span>0.00</span><span>0.61</span>
+              </div>
+            </div>
+            <p class="rope-direction">Ego &rarr; Wrist</p>
+            <p class="rope-peak">Peak = patch observing<br />the same 3D point</p>
+          </div>
+        </div>
+
+        <h3 class="subhead">Hand-Centered Visual Conditioning</h3>
+        <p class="body-text">Point-based rendering undersamples the nearby hand and objects. DINOv3 features from hand crops of the source video enter through gated cross-attention and supply that local detail. On Hoi!, this raises PSNR by <strong>0.70 dB</strong> (22.09 to 22.79) within 15 pixels of the hand boundary, but by only 0.04 dB in the background.</p>
+        <svg class="hc-diagram" viewBox="368 148 516 346" role="img" aria-label="Hand crops from the egocentric video pass through a frozen DINOv3 encoder. The resulting hand features feed gated cross-attention adapters placed between DiT blocks, which output wrist-view tokens.">
+          <defs><marker id="hc-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b" /></marker><marker id="hc-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a5ba6" /></marker></defs>
+          <image href="assets/images/hc_ego_1.webp" x="396" y="152" width="100" height="100" preserveAspectRatio="none" />
+          <rect x="396" y="152" width="100" height="100" fill="none" stroke="#ffffff" stroke-width="2" />
+          <image href="assets/images/hc_ego_2.webp" x="388" y="160" width="100" height="100" preserveAspectRatio="none" />
+          <rect x="388" y="160" width="100" height="100" fill="none" stroke="#ffffff" stroke-width="2" />
+          <image href="assets/images/hc_ego_3.webp" x="380" y="168" width="100" height="100" preserveAspectRatio="none" />
+          <rect x="380" y="168" width="100" height="100" fill="none" stroke="#ffffff" stroke-width="2" />
+          <image href="assets/images/hc_ego_4.webp" x="372" y="176" width="100" height="100" preserveAspectRatio="none" />
+          <rect x="372" y="176" width="100" height="100" fill="none" stroke="#ffffff" stroke-width="2" />
+          <image href="assets/images/hc_crop_2.webp" x="564" y="169" width="90" height="84" preserveAspectRatio="none" />
+          <rect x="564" y="169" width="90" height="84" fill="none" stroke="#c00000" stroke-width="2" />
+          <image href="assets/images/hc_crop_1.webp" x="536" y="190" width="99" height="84" preserveAspectRatio="none" />
+          <rect x="536" y="190" width="99" height="84" fill="none" stroke="#c00000" stroke-width="2" />
+          <rect x="426" y="240.05" width="36" height="34" fill="none" stroke="#d32f2f" stroke-width="2.0" />
+          <path d="M500 224.05L528 224.05" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#hc-gray)" />
+          <path d="M660 224.05L690 224.05" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#hc-gray)" />
+          <path d="M696 182L740 202L740 246L696 266Z" fill="#a0a8b4" />
+          <image href="assets/images/snowflake.png" x="710" y="211" width="16" height="16" preserveAspectRatio="none" />
+          <path d="M746 224.05L772 224.05" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#hc-gray)" />
+          <rect x="780" y="199.55" width="22" height="22" fill="#d9c8ee" stroke="#7a5ba6" stroke-width="1.0" />
+          <rect x="807" y="199.55" width="22" height="22" fill="#d9c8ee" stroke="#7a5ba6" stroke-width="1.0" />
+          <rect x="780" y="226.55" width="22" height="22" fill="#d9c8ee" stroke="#7a5ba6" stroke-width="1.0" />
+          <rect x="807" y="226.55" width="22" height="22" fill="#d9c8ee" stroke="#7a5ba6" stroke-width="1.0" />
+          <path d="M829 224.05L880 224.05" fill="none" stroke="#7a5ba6" stroke-width="1.5" />
+          <path d="M880 224.05L880 332.05" fill="none" stroke="#7a5ba6" stroke-width="1.5" />
+          <path d="M880 332.05L458 332.05" fill="none" stroke="#7a5ba6" stroke-width="1.5" />
+          <path d="M380 404.05L750 404.05" fill="none" stroke="#64748b" stroke-width="1.5" />
+          <path d="M750 404.05L772 404.05" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#hc-gray)" />
+          <rect x="780" y="379.55" width="22" height="22" fill="#f6b98a" stroke="#e07009" stroke-width="1.0" />
+          <rect x="807" y="379.55" width="22" height="22" fill="#f6b98a" stroke="#e07009" stroke-width="1.0" />
+          <rect x="780" y="406.55" width="22" height="22" fill="#f6b98a" stroke="#e07009" stroke-width="1.0" />
+          <rect x="807" y="406.55" width="22" height="22" fill="#f6b98a" stroke="#e07009" stroke-width="1.0" />
+          <rect x="392" y="349.05" width="12" height="110" rx="2" fill="#c2c3c5" />
+          <rect x="412" y="349.05" width="12" height="110" rx="2" fill="#c2c3c5" />
+          <rect x="432" y="349.05" width="12" height="110" rx="2" fill="#c2c3c5" />
+          <rect x="452" y="382.05" width="12" height="44" rx="2" fill="#e07009" />
+          <path d="M458 332.05L458 382.05" fill="none" stroke="#7a5ba6" stroke-width="1.5" marker-end="url(#hc-purple)" />
+          <rect x="472" y="349.05" width="12" height="110" rx="2" fill="#c2c3c5" />
+          <rect x="492" y="349.05" width="12" height="110" rx="2" fill="#c2c3c5" />
+          <rect x="512" y="349.05" width="12" height="110" rx="2" fill="#c2c3c5" />
+          <rect x="532" y="382.05" width="12" height="44" rx="2" fill="#e07009" />
+          <path d="M538 332.05L538 382.05" fill="none" stroke="#7a5ba6" stroke-width="1.5" marker-end="url(#hc-purple)" />
+          <rect x="552" y="349.05" width="12" height="110" rx="2" fill="#c2c3c5" />
+          <rect x="572" y="349.05" width="12" height="110" rx="2" fill="#c2c3c5" />
+          <rect x="592" y="349.05" width="12" height="110" rx="2" fill="#c2c3c5" />
+          <rect x="612" y="382.05" width="12" height="44" rx="2" fill="#e07009" />
+          <path d="M618 332.05L618 382.05" fill="none" stroke="#7a5ba6" stroke-width="1.5" marker-end="url(#hc-purple)" />
+          <rect x="632" y="349.05" width="12" height="110" rx="2" fill="#c2c3c5" />
+          <rect x="652" y="349.05" width="12" height="110" rx="2" fill="#c2c3c5" />
+          <rect x="672" y="349.05" width="12" height="110" rx="2" fill="#c2c3c5" />
+          <rect x="692" y="382.05" width="12" height="44" rx="2" fill="#e07009" />
+          <path d="M698 332.05L698 382.05" fill="none" stroke="#7a5ba6" stroke-width="1.5" marker-end="url(#hc-purple)" />
+          <text x="432" y="300" text-anchor="middle" font-size="14" class="svg-ink">Ego video</text>
+          <text x="598" y="300" text-anchor="middle" font-size="14" class="svg-ink">Hand crops</text>
+          <text x="718" y="300" text-anchor="middle" font-size="14" class="svg-ink"><tspan font-weight="700">DINOv3</tspan></text>
+          <text x="718" y="317" text-anchor="middle" font-size="14" class="svg-muted">frozen</text>
+          <text x="810" y="300" text-anchor="middle" font-size="14" class="svg-ink">Hand features</text>
+          <text x="808" y="318" text-anchor="middle" font-size="14" class="svg-ink"><tspan font-style="italic">F</tspan><tspan font-style="italic" font-size="10" dy="3">k</tspan></text>
+          <text x="806" y="452" text-anchor="middle" font-size="14" class="svg-ink">Wrist-view</text>
+          <text x="806" y="469" text-anchor="middle" font-size="14" class="svg-ink">tokens</text>
+          <text x="533" y="488" text-anchor="middle" font-size="14" font-weight="700" class="svg-wrist-text">Gated cross-attention adapters</text>
+        </svg>
       </div>
     </section>
 
-    <!-- Qualitative Results / Video Gallery -->
-    <section class="section section-alt" id="results">
+    <!-- Video generation results -->
+    <section class="section" id="results">
       <div class="container">
-        <h2 class="section-title">Qualitative Results</h2>
-        <p class="section-subtitle">
-          Show real-world or simulation rollouts. Use the tabs below to organize videos by task or setting.
-        </p>
+        <h2 class="section-title">Wrist-View Video Generation</h2>
 
-        <!-- Category Filter Tabs -->
-        <div class="filter-tabs" role="tablist" aria-label="Filter results by category">
-          <button class="tab-btn is-active" data-filter="all" role="tab" aria-selected="true">All Tasks</button>
-          <button class="tab-btn" data-filter="real" role="tab" aria-selected="false">Real-World</button>
-          <button class="tab-btn" data-filter="sim" role="tab" aria-selected="false">Simulation</button>
-          <button class="tab-btn" data-filter="generalization" role="tab" aria-selected="false">Generalization</button>
-        </div>
+        <h3 class="subhead">Gallery</h3>
+        <h4 class="dataset-title">Hoi! <span>dorsal-side wrist camera</span></h4>
+        <figure class="clip">
+          <figcaption class="clip-title">Kitchen</figcaption>
+          <video class="clip-video autoplay-visible" muted loop playsinline controls preload="none" poster="assets/images/gallery_hoi_kitchen.webp" aria-label="Kitchen: egocentric video, ground-truth wrist view, and wrist view generated by Ego4Wrist">
+            <source src="assets/videos/gallery/hoi_kitchen.mp4" type="video/mp4" />
+          </video>
+          <div class="clip-labels"><span>Egocentric video</span><span>Wrist GT</span><span class="is-ours">Ego4Wrist (generated)</span></div>
+        </figure>
+        <figure class="clip">
+          <figcaption class="clip-title">Bedroom</figcaption>
+          <video class="clip-video autoplay-visible" muted loop playsinline controls preload="none" poster="assets/images/gallery_hoi_bedroom.webp" aria-label="Bedroom: egocentric video, ground-truth wrist view, and wrist view generated by Ego4Wrist">
+            <source src="assets/videos/gallery/hoi_bedroom.mp4" type="video/mp4" />
+          </video>
+          <div class="clip-labels"><span>Egocentric video</span><span>Wrist GT</span><span class="is-ours">Ego4Wrist (generated)</span></div>
+        </figure>
 
-        <div class="gallery-grid" id="results-gallery">
-          <!-- Card 1 -->
-          <article class="video-card" data-category="real">
-            <div class="media-frame media-16x9">
-              <!-- <video autoplay muted loop playsinline controls src="assets/videos/task1.mp4"></video> -->
-              <div class="media-placeholder media-placeholder-sm">
-                <span class="placeholder-title">Task 1 Rollout</span>
-                <span class="placeholder-hint">assets/videos/task1.mp4</span>
-              </div>
-            </div>
-            <div class="video-meta">
-              <div class="video-meta-top">
-                <h3>Task Name 1</h3>
-                <span class="tag">1&times; Real-Time</span>
-              </div>
-              <p>Short description of the rollout, initial condition, or comparison against a baseline.</p>
-            </div>
-          </article>
+        <h4 class="dataset-title">EgoPro <span>palm-side wrist camera</span></h4>
+        <figure class="clip">
+          <figcaption class="clip-title">Store tissue box into drawer</figcaption>
+          <video class="clip-video autoplay-visible" muted loop playsinline controls preload="none" poster="assets/images/gallery_egopro_tissue.webp" aria-label="Storing tissue boxes in a drawer: egocentric video, ground-truth wrist view, and wrist view generated by Ego4Wrist">
+            <source src="assets/videos/gallery/egopro_tissue.mp4" type="video/mp4" />
+          </video>
+          <div class="clip-labels"><span>Egocentric video</span><span>Wrist GT</span><span class="is-ours">Ego4Wrist (generated)</span></div>
+        </figure>
+        <figure class="clip">
+          <figcaption class="clip-title">Stock paper</figcaption>
+          <video class="clip-video autoplay-visible" muted loop playsinline controls preload="none" poster="assets/images/gallery_egopro_paper.webp" aria-label="Stocking paper: egocentric video, ground-truth wrist view, and wrist view generated by Ego4Wrist">
+            <source src="assets/videos/gallery/egopro_paper.mp4" type="video/mp4" />
+          </video>
+          <div class="clip-labels"><span>Egocentric video</span><span>Wrist GT</span><span class="is-ours">Ego4Wrist (generated)</span></div>
+        </figure>
 
-          <!-- Card 2 -->
-          <article class="video-card" data-category="real">
-            <div class="media-frame media-16x9">
-              <!-- <video autoplay muted loop playsinline controls src="assets/videos/task2.mp4"></video> -->
-              <div class="media-placeholder media-placeholder-sm">
-                <span class="placeholder-title">Task 2 Rollout</span>
-                <span class="placeholder-hint">assets/videos/task2.mp4</span>
-              </div>
-            </div>
-            <div class="video-meta">
-              <div class="video-meta-top">
-                <h3>Task Name 2</h3>
-                <span class="tag">1&times; Real-Time</span>
-              </div>
-              <p>Short description of the rollout, initial condition, or comparison against a baseline.</p>
-            </div>
-          </article>
+        <h3 class="subhead">Comparison with Baselines</h3>
+        <!-- TODO: replace this figure with synchronized comparison clips -->
+        <figure class="figure">
+          <img src="assets/images/qualitative.webp" width="2080" height="1238" loading="lazy" alt="Four examples comparing the egocentric input, ground-truth wrist view, Ego4Wrist, Wan, LTX-2, TrajectoryCrafter and EgoX." />
+          <figcaption class="figure-caption">
+            Hand pose and scene geometry generated by Ego4Wrist are consistent with the ground truth (Wrist GT).
+          </figcaption>
+        </figure>
 
-          <!-- Card 3 -->
-          <article class="video-card" data-category="sim">
-            <div class="media-frame media-16x9">
-              <!-- <video autoplay muted loop playsinline controls src="assets/videos/task3.mp4"></video> -->
-              <div class="media-placeholder media-placeholder-sm">
-                <span class="placeholder-title">Task 3 Rollout</span>
-                <span class="placeholder-hint">assets/videos/task3.mp4</span>
-              </div>
-            </div>
-            <div class="video-meta">
-              <div class="video-meta-top">
-                <h3>Task Name 3</h3>
-                <span class="tag">Simulation</span>
-              </div>
-              <p>Short description of the simulated benchmark task and qualitative takeaway.</p>
-            </div>
-          </article>
-
-          <!-- Card 4 -->
-          <article class="video-card" data-category="generalization">
-            <div class="media-frame media-16x9">
-              <!-- <video autoplay muted loop playsinline controls src="assets/videos/task4.mp4"></video> -->
-              <div class="media-placeholder media-placeholder-sm">
-                <span class="placeholder-title">Task 4 Rollout</span>
-                <span class="placeholder-hint">assets/videos/task4.mp4</span>
-              </div>
-            </div>
-            <div class="video-meta">
-              <div class="video-meta-top">
-                <h3>Unseen Object / Viewpoint</h3>
-                <span class="tag">Generalization</span>
-              </div>
-              <p>Highlight robustness to novel objects, backgrounds, lighting, or camera perturbations.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quantitative Results -->
-    <section class="section" id="quantitative">
-      <div class="container container-narrow">
-        <h2 class="section-title">Quantitative Results</h2>
-        <p class="section-subtitle">
-          Replace the placeholder numbers below with your benchmark success rates or evaluation metrics.
-        </p>
-
-        <div class="table-wrap">
+        <h3 class="subhead">Quantitative Results</h3>
+        <p class="body-text">Ego4Wrist outperforms all external baselines in PSNR, SSIM, and tOF on both datasets. EgoX on Hoi! and Ego2Wrist on EgoPro achieve the lowest LPIPS.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Video generation quality table">
           <table class="results-table">
             <thead>
-              <tr>
-                <th>Method</th>
-                <th>Task A (%)</th>
-                <th>Task B (%)</th>
-                <th>Task C (%)</th>
-                <th>Average (%)</th>
-              </tr>
+              <tr class="group-row"><th></th><th colspan="4">Hoi!</th><th colspan="4">EgoPro</th></tr>
+              <tr><th>Method</th><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th><th>tOF&darr;</th><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th><th>tOF&darr;</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Baseline 1</td>
-                <td>--.-</td>
-                <td>--.-</td>
-                <td>--.-</td>
-                <td>--.-</td>
-              </tr>
-              <tr>
-                <td>Baseline 2</td>
-                <td>--.-</td>
-                <td>--.-</td>
-                <td>--.-</td>
-                <td>--.-</td>
-              </tr>
-              <tr>
-                <td>Ablation (w/o Component)</td>
-                <td>--.-</td>
-                <td>--.-</td>
-                <td>--.-</td>
-                <td>--.-</td>
-              </tr>
-              <tr class="row-ours">
-                <td>Ego4Wrist (Ours)</td>
-                <td><strong>--.-</strong></td>
-                <td><strong>--.-</strong></td>
-                <td><strong>--.-</strong></td>
-                <td><strong>--.-</strong></td>
-              </tr>
+              <tr><td>Wan2.2</td><td>17.43</td><td>0.614</td><td>0.495</td><td>2.940</td><td>15.42</td><td>0.595</td><td>0.479</td><td>6.014</td></tr>
+              <tr><td>LTX-2</td><td>18.53</td><td>0.647</td><td>0.467</td><td>2.731</td><td>16.18</td><td>0.593</td><td><u>0.460</u></td><td>4.965</td></tr>
+              <tr><td>EgoX</td><td>22.21</td><td>0.720</td><td><strong>0.263</strong></td><td>1.504</td><td>15.65</td><td>0.571</td><td>0.516</td><td>5.146</td></tr>
+              <tr><td>TrajectoryCrafter</td><td>21.48</td><td>0.744</td><td>0.319</td><td>1.556</td><td>15.12</td><td>0.570</td><td>0.557</td><td>5.664</td></tr>
+              <tr><td>Ego2Wrist</td><td>18.42</td><td>0.626</td><td>0.466</td><td>2.452</td><td>16.30</td><td>0.590</td><td><strong>0.444</strong></td><td>2.969</td></tr>
+              <tr class="row-rule"><td>LTX-2 + WC</td><td><u>23.34</u></td><td><strong>0.775</strong></td><td>0.308</td><td><u>1.447</u></td><td>16.23</td><td>0.610</td><td>0.515</td><td>2.991</td></tr>
+              <tr><td>LTX-2 + GAC</td><td>23.29</td><td><u>0.774</u></td><td>0.306</td><td>1.448</td><td><u>16.48</u></td><td><u>0.619</u></td><td>0.505</td><td><strong>2.900</strong></td></tr>
+              <tr class="row-ours"><td>Ego4Wrist (Ours)</td><td><strong>23.41</strong></td><td><u>0.774</u></td><td><u>0.303</u></td><td><strong>1.441</strong></td><td><strong>16.69</strong></td><td><strong>0.620</strong></td><td>0.491</td><td><u>2.907</u></td></tr>
             </tbody>
           </table>
         </div>
         <p class="figure-caption">
-          <strong>Table 1:</strong> Placeholder comparison table. Report mean &plusmn; std or success rate across evaluation trials.
+          Best in <strong>bold</strong>, second best <u>underlined</u>. The last three rows are our ablation: WC is naive wrist-view conditioning, GAC is geometry-aware conditioning, and Ego4Wrist adds hand-centered conditioning (HC) to GAC.
+        </p>
+      </div>
+    </section>
+
+    <!-- Policy learning -->
+    <section class="section" id="policy">
+      <div class="container">
+        <h2 class="section-title">Robot Policy Learning</h2>
+        <p class="body-text">We pretrain SmolVLA on 60 hours of human video, then fine-tune on LIBERO. Synthesized wrist views improve average success over head views alone and approach captured wrist views.</p>
+        <h3 class="subhead">LIBERO-Object Rollouts</h3>
+        <p class="body-text">A policy pretrained on wrist-view videos generated by Ego4Wrist places each object in the basket.</p>
+        <div class="rollout-grid">
+          <figure class="rollout">
+            <video class="autoplay-visible" muted loop playsinline preload="none" poster="assets/images/libero_alphabet_soup.webp" aria-label="Simulated robot arm picking up the alphabet soup and moving it to the basket">
+              <source src="assets/videos/libero/alphabet_soup.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Alphabet soup</figcaption>
+          </figure>
+          <figure class="rollout">
+            <video class="autoplay-visible" muted loop playsinline preload="none" poster="assets/images/libero_cream_cheese.webp" aria-label="Simulated robot arm picking up the cream cheese and moving it to the basket">
+              <source src="assets/videos/libero/cream_cheese.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Cream cheese</figcaption>
+          </figure>
+          <figure class="rollout">
+            <video class="autoplay-visible" muted loop playsinline preload="none" poster="assets/images/libero_salad_dressing.webp" aria-label="Simulated robot arm picking up the salad dressing and moving it to the basket">
+              <source src="assets/videos/libero/salad_dressing.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Salad dressing</figcaption>
+          </figure>
+          <figure class="rollout">
+            <video class="autoplay-visible" muted loop playsinline preload="none" poster="assets/images/libero_bbq_sauce.webp" aria-label="Simulated robot arm picking up the BBQ sauce and moving it to the basket">
+              <source src="assets/videos/libero/bbq_sauce.mp4" type="video/mp4" />
+            </video>
+            <figcaption>BBQ sauce</figcaption>
+          </figure>
+          <figure class="rollout">
+            <video class="autoplay-visible" muted loop playsinline preload="none" poster="assets/images/libero_ketchup.webp" aria-label="Simulated robot arm picking up the ketchup and moving it to the basket">
+              <source src="assets/videos/libero/ketchup.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Ketchup</figcaption>
+          </figure>
+          <figure class="rollout">
+            <video class="autoplay-visible" muted loop playsinline preload="none" poster="assets/images/libero_tomato_sauce.webp" aria-label="Simulated robot arm picking up the tomato sauce and moving it to the basket">
+              <source src="assets/videos/libero/tomato_sauce.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Tomato sauce</figcaption>
+          </figure>
+          <figure class="rollout">
+            <video class="autoplay-visible" muted loop playsinline preload="none" poster="assets/images/libero_butter.webp" aria-label="Simulated robot arm picking up the butter and moving it to the basket">
+              <source src="assets/videos/libero/butter.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Butter</figcaption>
+          </figure>
+          <figure class="rollout">
+            <video class="autoplay-visible" muted loop playsinline preload="none" poster="assets/images/libero_milk.webp" aria-label="Simulated robot arm picking up the milk and moving it to the basket">
+              <source src="assets/videos/libero/milk.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Milk</figcaption>
+          </figure>
+          <figure class="rollout">
+            <video class="autoplay-visible" muted loop playsinline preload="none" poster="assets/images/libero_chocolate_pudding.webp" aria-label="Simulated robot arm picking up the chocolate pudding and moving it to the basket">
+              <source src="assets/videos/libero/chocolate_pudding.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Chocolate pudding</figcaption>
+          </figure>
+          <figure class="rollout">
+            <video class="autoplay-visible" muted loop playsinline preload="none" poster="assets/images/libero_orange_juice.webp" aria-label="Simulated robot arm picking up the orange juice and moving it to the basket">
+              <source src="assets/videos/libero/orange_juice.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Orange juice</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="subhead">Success Rates and Action Prediction</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Policy learning table">
+          <table class="results-table results-table-compact">
+            <thead>
+              <tr class="group-row"><th></th><th colspan="2">Action prediction</th><th colspan="5">LIBERO success rate (%)&uarr;</th></tr>
+              <tr><th>Pretraining observations</th><th>Position (mm)&darr;</th><th>Rotation (rad)&darr;</th><th>Object</th><th>Spatial</th><th>Goal</th><th>Long</th><th>Average</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>No human pretraining</td><td>&ndash;</td><td>&ndash;</td><td>82.9 &plusmn; 2.4</td><td>83.9 &plusmn; 2.8</td><td>74.9 &plusmn; 6.9</td><td>35.0 &plusmn; 2.9</td><td>69.2</td></tr>
+              <tr><td>Head only</td><td>64.4</td><td>0.288</td><td>84.2 &plusmn; 5.2</td><td>86.5 &plusmn; 2.2</td><td>81.7 &plusmn; 8.3</td><td>42.3 &plusmn; 5.9</td><td>73.7</td></tr>
+              <tr class="row-ours"><td>Head + synthesized wrist (Ours)</td><td>63.6</td><td>0.283</td><td>86.3 &plusmn; 2.7</td><td>86.5 &plusmn; 1.8</td><td>82.8 &plusmn; 5.3</td><td>44.3 &plusmn; 4.9</td><td>75.0</td></tr>
+              <tr><td>Head + captured wrist (reference)</td><td>63.5</td><td>0.284</td><td>88.8 &plusmn; 0.6</td><td>85.3 &plusmn; 0.7</td><td>82.7 &plusmn; 6.0</td><td>46.1 &plusmn; 4.2</td><td>75.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="figure-caption">
+          Success rates are mean &plusmn; standard deviation over three fine-tuning seeds, on our modified LIBERO setup with the wrist camera placed beneath the end effector. Synthesized wrist views are used only during pretraining.
         </p>
       </div>
     </section>
 
     <!-- BibTeX -->
-    <section class="section section-alt" id="bibtex">
+    <section class="section" id="bibtex">
       <div class="container container-narrow">
         <div class="bibtex-header">
           <h2 class="section-title">BibTeX</h2>
@@ -346,11 +527,11 @@
           </button>
         </div>
 
-        <!-- TODO: Replace with your paper's BibTeX entry -->
-        <pre class="bibtex-block"><code id="bibtex-code">@article{ego4wrist2026,
-  title   = {Ego4Wrist: Paper Title Placeholder},
-  author  = {Author One and Author Two and Author Three and Author Four},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+        <pre class="bibtex-block"><code id="bibtex-code">@article{kaichi2026ego4wrist,
+  title   = {Ego4Wrist: What the Wrist Sees from Egocentric Videos},
+  author  = {Kaichi, Tomoya and Yashima, Daichi and Watanabe, Ryosuke and
+             Seno, Koki and Sugiura, Komei and Ichnowski, Jeffrey},
+  journal = {arXiv preprint arXiv:2612.37306},
   year    = {2026}
 }</code></pre>
       </div>
@@ -362,9 +543,6 @@
       <p>
         <strong>Ego4Wrist</strong> &middot; Hosted on GitHub Pages at
         <a href="https://github.com/Ego4Wrist" target="_blank" rel="noopener noreferrer">github.com/Ego4Wrist</a>
-      </p>
-      <p class="footer-note">
-        Replace acknowledgements, funding notes, and license details here.
       </p>
     </div>
   </footer>

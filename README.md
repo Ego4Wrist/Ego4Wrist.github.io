@@ -2,7 +2,7 @@
 
 Live site: **https://ego4wrist.github.io**
 
-Static academic project page template for **Ego4Wrist** (no build step required — pure HTML, CSS, and vanilla JS).
+Static project page for **Ego4Wrist** (no build step required — pure HTML, CSS, and vanilla JS).
 
 ## Local Preview
 
@@ -16,24 +16,18 @@ Then open http://localhost:8000 in your browser.
 
 ```text
 .
-├── index.html               # Main project page (all sections & TODO placeholders)
+├── index.html               # Main project page (all sections)
 ├── .nojekyll                # Serve static files directly on GitHub Pages
 └── assets/
     ├── css/style.css        # Design tokens (:root) and responsive layout
-    ├── js/main.js           # Filter tabs, copy BibTeX, sticky header
-    ├── images/              # Figures, teaser poster, favicon
-    └── videos/              # Teaser & rollout videos (.mp4)
+    ├── js/main.js           # Title video fallback, copy BibTeX
+    ├── images/              # Figures, video posters, favicon
+    └── videos/              # Title, summary and result videos (.mp4)
 ```
 
-## Customization Checklist
+## Remaining TODOs
 
-Search for `TODO:` in `index.html` to update:
+Search for `TODO:` in `index.html`:
 
-1. **Metadata & Title** (`<title>`, `<meta>`, `og:image`).
-2. **Venue badge, paper title, authors, affiliations, and links** (Paper, arXiv, Code, Video).
-3. **Teaser media** (`assets/videos/teaser.mp4` or `assets/images/teaser.png`) and **TL;DR**.
-4. **Abstract** and **Method Overview** figure (`assets/images/method.png`) + 3 highlight cards.
-5. **Qualitative Results** video cards (`assets/videos/*.mp4`) and filter categories (`data-category`).
-6. **Quantitative Results** table values.
-7. **BibTeX** entry and **Footer** acknowledgements.
-8. *(Optional)* Re-theme the accent color by editing `--accent` in `assets/css/style.css`.
+1. **Baseline comparison clips** in `assets/videos/`, replacing the still figure.
+2. **Code link**: replace the two "Code (coming soon)" labels when the code is released.

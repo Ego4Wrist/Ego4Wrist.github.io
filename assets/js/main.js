@@ -1,36 +1,75 @@
 // Ego4Wrist Project Page Interactions
 
 (function () {
-  // 1. Elevate sticky header on scroll
-  const nav = document.getElementById("site-nav");
-  if (nav) {
-    const onScroll = () => {
-      nav.classList.toggle("is-scrolled", window.scrollY > 8);
+  // 1. Title video: show a still when motion is reduced or autoplay is blocked
+  const video = document.getElementById("title-video");
+  if (video) {
+    const showStill = () => {
+      video.pause();
+      video.removeAttribute("autoplay");
+      video.poster = video.dataset.still;
+      video.load();
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      showStill();
+    } else {
+      const started = video.play();
+      if (started) {
+        started.catch((err) => {
+          if (err.name === "NotAllowedError") showStill();
+        });
+      }
+    }
   }
 
-  // 2. Qualitative gallery category filter tabs
-  const tabButtons = document.querySelectorAll(".filter-tabs .tab-btn");
-  const cards = document.querySelectorAll("#results-gallery .video-card");
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.dataset.filter;
-
-      tabButtons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
+  // Reconstruction clips cover the same frames, so play and loop them in sync
+  const clips = [...document.querySelectorAll(".recon video")];
+  if (clips.length && "IntersectionObserver" in window) {
+    const lead = clips[0];
+    const showControls = () => clips.forEach((v) => (v.controls = true));
+    const playAll = () =>
+      Promise.all(clips.map((v) => v.play())).catch((err) => {
+        if (err.name === "NotAllowedError") showControls();
       });
-
-      cards.forEach((card) => {
-        const match = filter === "all" || card.dataset.category === filter;
-        card.classList.toggle("is-hidden", !match);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      showControls();
+    } else {
+      lead.addEventListener("ended", () => {
+        clips.forEach((v) => (v.currentTime = 0));
+        playAll();
       });
-    });
-  });
+      lead.addEventListener("timeupdate", () => {
+        clips.forEach((v) => {
+          if (!v.seeking && v.readyState > 2 && Math.abs(v.currentTime - lead.currentTime) > 0.15) {
+            v.currentTime = lead.currentTime;
+          }
+        });
+      });
+      new IntersectionObserver(
+        ([entry]) => (entry.isIntersecting ? playAll() : clips.forEach((v) => v.pause())),
+        { rootMargin: "200px 0px" }
+      ).observe(lead.closest(".recon"));
+    }
+  }
+
+  // 2. Gallery and rollout clips: load and play only while on screen
+  const gallery = document.querySelectorAll(".autoplay-visible");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) gallery.forEach((v) => (v.controls = true));
+  if (gallery.length && "IntersectionObserver" in window && !reduceMotion) {
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(({ isIntersecting, target }) => {
+          if (isIntersecting) {
+            target.play().catch((err) => {
+              if (err.name === "NotAllowedError") target.controls = true;
+            });
+          } else target.pause();
+        }),
+      { threshold: 0.25 }
+    );
+    gallery.forEach((v) => observer.observe(v));
+  }
 
   // 3. Copy BibTeX button
   const copyBtn = document.getElementById("copy-bibtex-btn");
